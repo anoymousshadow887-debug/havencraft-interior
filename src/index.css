@@ -38,15 +38,17 @@ body{
 }
 
 .app{
-  width: 100%;
-  min-height: 100vh;
+  width:100%;
+  min-height:100vh;
 
   background:
     radial-gradient(
       circle at top,
       #3b2417,
-      #0d0d0d 40%
+      #0d0d0d 35%
     );
+
+  background-attachment: fixed;
 }
 
 /* ========================= */
@@ -629,5 +631,268 @@ body{
 
   .footer-right{
     justify-content: center;
+  }
+}
+
+/* ========================= */
+/* FURNITURE SECTION */
+/* ========================= */
+
+.furniture-section{
+  width:100%;
+  min-height:100vh;
+
+  padding:120px 8%;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  gap:100px;
+}
+
+.furniture-image{
+  flex:1;
+
+  display:flex;
+  justify-content:center;
+}
+
+.furniture-image img{
+  width:100%;
+  max-width:450px;
+
+  height:550px;
+
+  object-fit:cover;
+
+  border-radius:30px;
+
+  box-shadow:
+    0 0 40px rgba(0,0,0,.4);
+}
+
+.furniture-content{
+  flex:1;
+}
+
+.furniture-content h2{
+  font-size:clamp(2.5rem,5vw,4.5rem);
+
+  line-height:1.1;
+
+  margin:20px 0;
+}
+
+.furniture-content p{
+  color:#b9b9b9;
+
+  line-height:1.9;
+
+  max-width:550px;
+}
+
+/* ========================= */
+/* HOVER GALLERY */
+/* ========================= */
+
+.hover-gallery{
+  width:100%;
+  min-height:100vh;
+
+  padding:120px 8%;
+
+  display:flex;
+
+  gap:20px;
+}
+
+.gallery-card{
+  flex:1;
+
+  height:75vh;
+
+  position:relative;
+
+  overflow:hidden;
+
+  border-radius:25px;
+
+  cursor:pointer;
+
+  transition:
+    flex .8s ease,
+    transform .8s ease;
+}
+
+.gallery-card:hover{
+  flex:4;
+}
+
+.gallery-card img{
+  width:100%;
+  height:100%;
+
+  object-fit:cover;
+
+  filter:brightness(.72);
+
+  transition:
+    transform 1s ease,
+    filter .6s ease;
+}
+
+.gallery-card:hover img{
+  transform:scale(1.08);
+
+  filter:brightness(1);
+}
+
+.gallery-card:hover img{
+  transform:scale(1.08);
+}
+
+.gallery-overlay{
+  position:absolute;
+
+  inset:0;
+
+  background:
+  linear-gradient(
+    to top,
+    rgba(0,0,0,.45),
+    rgba(0,0,0,.05)
+  );
+
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+
+  padding:50px;
+
+  opacity:0;
+
+  transition:.5s ease;
+}
+
+.gallery-card:hover .gallery-overlay{
+  opacity:1;
+}
+
+.gallery-overlay h2{
+  font-size:3rem;
+
+  margin-bottom:15px;
+}
+
+.gallery-overlay p{
+  max-width:450px;
+
+  line-height:1.8;
+
+  color:#ddd;
+}
+
+/* ========================= */
+/* RESPONSIVE */
+/* ========================= */
+
+/* ========================= */
+/* TABLET */
+/* ========================= */
+
+@media(max-width:1024px){
+
+  .furniture-section{
+    flex-direction:column;
+
+    text-align:center;
+
+    gap:60px;
+  }
+
+  .furniture-content{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+
+  .furniture-image img{
+    max-width:500px;
+
+    height:500px;
+  }
+
+  .hover-gallery{
+    flex-direction:column;
+
+    min-height:auto;
+  }
+
+  .gallery-card{
+    height:250px;
+  }
+
+  .gallery-card:hover{
+    height:450px;
+  }
+
+  .gallery-overlay{
+    padding:35px;
+  }
+
+  .gallery-overlay h2{
+    font-size:2.2rem;
+  }
+}
+
+/* ========================= */
+/* MOBILE */
+/* ========================= */
+
+@media(max-width:768px){
+
+  .furniture-section{
+    padding:80px 5%;
+  }
+
+  .furniture-image img{
+    width:100%;
+
+    max-width:100%;
+
+    height:420px;
+  }
+
+  .furniture-content h2{
+    font-size:2.3rem;
+  }
+
+  .furniture-content p{
+    font-size:.95rem;
+  }
+
+  .hover-gallery{
+    padding:80px 5%;
+  }
+
+  .gallery-card{
+    height:220px;
+  }
+
+  .gallery-card:hover{
+    height:380px;
+  }
+
+  .gallery-overlay{
+    padding:25px;
+  }
+
+  .gallery-overlay h2{
+    font-size:1.8rem;
+  }
+
+  .gallery-overlay p{
+    font-size:.9rem;
   }
 }
